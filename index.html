@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111827;
+  font-family: system-ui;
+  color: #e5e7eb;
+  text-align: center;
+}
+.box {
+  padding: 40px;
+  border-radius: 20px;
+  background: #1f2933;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  max-width: 90%;
+}
+h1 { font-size: 28px; margin-bottom: 15px; }
+p { font-size: 18px; line-height: 1.5; min-height: 60px; }
+.cursor {
+  display: inline-block;
+  width: 3px;
+  background: #e5e7eb;
+  margin-left: 2px;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Hey 🙂</h1>
+<p id="message"></p><span class="cursor"></span>
+</div>
+
+<script>
+const text = "I don’t usually do this, but I wanted to say hi properly.";
+let i = 0;
+function type() {
+  if(i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 50); // typing speed
+  }
+}
+type();
+</script>
+</body>
+</html>
